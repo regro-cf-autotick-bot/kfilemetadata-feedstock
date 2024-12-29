@@ -1,5 +1,5 @@
 {% set name = "kfilemetadata" %}
-{% set version = "5.76.0" %}
+{% set version = "6.4.0" %}
 {% set major_minor = ".".join(version.split(".")[:2]) %}
 
 package:
@@ -8,10 +8,10 @@ package:
 
 source:
   url: https://download.kde.org/stable/frameworks/{{ major_minor }}/kfilemetadata-{{ version }}.tar.xz
-  sha256: fa24758c93ce3df9f8ced4310dc0bf58e129b08e50f254daafa025afc9213d68
+  sha256: 45ff433054be4c5ef14a2aa842373c0679d632aacfdb78dfba989f7388c4c5ed
 
 build:
-  number: 5
+  number: 0
   skip: true  # [not linux]
   run_exports:
     - {{ pin_subpackage('kfilemetadata', max_pin='x.x') }}
@@ -19,6 +19,7 @@ build:
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
     - cmake
     - make
